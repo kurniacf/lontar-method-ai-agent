@@ -1,0 +1,80 @@
+# LONTAR — Layered Orchestration of Narrow-context Templated Agents & RAG
+# Author: Kurnia Cahya Febryanto
+# Repo:   https://github.com/kurniacf/lontar-method
+system_name: lontar
+version: 0.1.0
+local_overlay_dir: local   # Project-specific overrides; gitignored from public repo.
+
+# Agent System Config
+# Defaults consumed by the router + agents.
+
+default_model: sonnet
+heavy_task_model: opus       # architect, code-reviewer
+light_task_model: haiku      # formatters, renamers, trivial doc edits
+
+# Token budgets — hard caps
+max_context_tokens: 40000       # total working context per session
+max_agent_tokens: 30000         # per-agent run
+max_chunk_tokens: 3000          # any single chunk read
+
+# Discipline flags
+rag_first: true                 # always consult rag/INDEX.md before reading source
+parallelize_by_default: true    # multi-persona tasks dispatch in parallel
+grep_before_read: true          # Grep before Read for any non-chunk file
+line_ranged_reads: true         # Read with offset+limit, not full file
+
+# Logging
+log_file: ai-agent/.last-run.log
+scratchpad: ai-agent/.scratchpad.md
+
+# Reset threshold — if working context exceeds this, summarise+reset
+context_reset_threshold_tokens: 40000
+
+# Review gates
+security_adjacent_paths:
+  - <backend-folder>/internal/delivery/http/middleware/**
+  - <backend-folder>/internal/usecase/user_usecase.go
+  - <backend-folder>/internal/usecase/order_usecase.go
+  - <backend-folder>/internal/gateway/payment/**
+  - <backend-folder>/internal/gateway/media/**
+  - <backend-folder>/internal/gateway/security/**
+  - <frontend-folder>/src/core/api/client.ts
+  - <frontend-folder>/src/core/api/token-storage.ts
+  - <frontend-folder>/src/middleware.ts
+  # → trigger mandatory red-team pass by code-reviewer
+
+# Pre-launch safeguards
+pre_launch_strings:
+  - a pre-launch placeholder
+  - "Segera"
+  # → never remove without KurniaCF sign-off
+
+# Branch naming
+main_branch: main
+dev_branch_prefix: dev_
+
+# Ports (reference)
+ports:
+  backend_host: 3010
+  backend_container: 3000
+  frontend_host: 5055
+  frontend_container: 5051
+  postgres_host: 5440
+  minio_api_host: 9020
+  minio_console_host: 9021
+  redis_host: 6389       # disabled by default in docker-compose
+  rabbitmq_host: 5682    # disabled by default in docker-compose
+
+# Seed users (dev)
+seed_domain: example.com
+seed_users:
+  - role: superadmin
+    email: superadmin@example.com
+  - role: admin
+    email: admin@example.com
+  - role: instructor
+    email: instructor@example.com
+  - role: member
+    email: member@example.com
+  - role: member-test
+    email: kurnia@example.com

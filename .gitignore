@@ -1,0 +1,94 @@
+# ============================================================
+# LONTAR — public-repo gitignore
+# ============================================================
+# Evaluated when ai-agent/ is the root of the LONTAR public
+# repository. When ai-agent/ lives inside another project's
+# repo, that project's .gitignore controls what's committed
+# for paths this file does NOT explicitly exclude.
+# ============================================================
+
+# ------------------------------------------------------------
+# Project-local overlay — NEVER published
+# ------------------------------------------------------------
+# Only the folder skeleton (README.md, context.md, .gitkeep)
+# is published so template users see where to put overlay.
+local/**
+!local/README.md
+!local/context.md
+!local/.gitkeep
+!local/*/
+!local/*/.gitkeep
+!local/rag/
+!local/rag/chunks/
+!local/rag/chunks/.gitkeep
+
+# ------------------------------------------------------------
+# Runtime & scratch — NEVER commit
+# ------------------------------------------------------------
+.last-run.log
+.scratchpad.md
+.plan.md
+.hardening-plan.md
+.rebrand-plan.md
+*.tmp
+*.bak
+*.swp
+
+# ------------------------------------------------------------
+# Environment & secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+credentials.json
+service-account*.json
+
+# ------------------------------------------------------------
+# Personal / machine-local overrides
+# ------------------------------------------------------------
+config.local.yml
+config.local.yaml
+config.override.*
+agents/*.local.md
+skills/*.local.md
+rules/*.local.md
+
+# ------------------------------------------------------------
+# Real RAG chunks outside local/ — safety net
+# ------------------------------------------------------------
+# Only *.example.md chunks are publishable. Any real chunk
+# accidentally placed outside local/ is filtered out here.
+rag/chunks/**/*.md
+!rag/chunks/**/*.example.md
+!rag/chunks/**/README.md
+rag/.generated/
+rag/.last-sync
+
+# ------------------------------------------------------------
+# Agent runtime artifacts
+# ------------------------------------------------------------
+.cache/
+.state/
+sessions/
+
+# ------------------------------------------------------------
+# OS & editor
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+
+# ------------------------------------------------------------
+# Dev tool artifacts
+# ------------------------------------------------------------
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/

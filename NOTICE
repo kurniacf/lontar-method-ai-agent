@@ -1,0 +1,15 @@
+LONTAR — AI-Agent Methodology for Claude Code
+
+A research & development template for multi-persona, RAG-augmented,
+token-efficient agent workflows. Designed for reuse across many projects
+and many stacks.
+
+Author:       Kurnia Cahya Febryanto
+Website:      https://kurniacf.com
+Repository:   https://github.com/kurniacf/lontar-method
+License:      Proprietary — see LICENSE
+First commit: 2026
+
+No affiliation with Anthropic PBC. "Claude" and "Claude Code" are
+trademarks of Anthropic PBC. This project references those products but is
+not endorsed by or associated with Anthropic.
